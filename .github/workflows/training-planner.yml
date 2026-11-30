@@ -1,0 +1,31 @@
+name: Training planner regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'js/modules/barracksTraining/dayPlanner.js'
+      - 'css/features/barracksTrainingDayPlanner.css'
+      - 'js/ui/menu.js'
+      - 'manifest.json'
+      - 'tests/barracksTrainingDayPlanner.cjs'
+      - 'tests/greatTrainingPlanner.cjs'
+      - 'tests/fixtures/great-*-training.html'
+      - 'tests/package*.json'
+      - '.github/workflows/training-planner.yml'
+  push:
+    branches:
+      - 'fix/great-training-planner'
+
+jobs:
+  training-planner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci --prefix tests
+      - run: node tests/barracksTrainingDayPlanner.cjs
+      - run: node tests/greatTrainingPlanner.cjs

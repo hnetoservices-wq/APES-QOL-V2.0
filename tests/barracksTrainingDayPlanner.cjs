@@ -11,9 +11,9 @@ assert.doesNotThrow(() => new Function(src));
 assert.equal((css.match(/{/g) || []).length, (css.match(/}/g) || []).length);
 assert.match(css, /description.qol-training24-original/);
 assert.match(css, /qol-training24-plan/);
-assert.match(css, /\.building:is\(\.buildingType19,\.buildingType20\)/, 'Shared style covers both buildings');
+assert.match(css, /\.building:is\(\.buildingType19,\.buildingType20,\.buildingType29,\.buildingType30\)/, 'Shared style covers normal and Great training buildings');
 assert.match(menu, /key: 'barracks24hPlanner'/);
-assert.match(menu, /Barracks & Stables 24h Planner/, 'Both buildings share the existing toggle');
+assert.match(menu, /name: '24h Training Planner'/, 'All training buildings share the existing toggle');
 const main = manifest.content_scripts.find(part => part.world === 'MAIN');
 const isolated = manifest.content_scripts.find(part => part.world !== 'MAIN');
 assert.ok(main.js.includes('js/modules/barracksTraining/dayPlanner.js'));
@@ -142,7 +142,7 @@ const document = {
 };
 let on=true, runner=null;
 const window = {
-  localStorage:{getItem:()=>on?null:'false'},
+  localStorage:{getItem:()=>on?'true':'false'},
   setInterval:fn=>{runner=fn},
   Travian:{Config:{troopConfig:{
     11:{costs:{1:85,2:65,3:30,4:0}},
