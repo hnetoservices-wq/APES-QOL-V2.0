@@ -73,7 +73,7 @@ async function until(check,description){
  links[1].textContent='Apequinte';
  await until(()=>calls.length===2&&api.getLastResults()?.length===2,
   'first oasis auto scan after ranking is fully hydrated');
- assert.deepEqual(api.getLastResults().map(x=>x.name),['Ruboon','Apequinte']);
+ assert.deepEqual(Array.from(api.getLastResults(),x=>x.name),['Ruboon','Apequinte']);
  assert.deepEqual(calls.map(x=>x.playerId),['203','175']);
  assert.equal(api.getView(),'production','Default still uses Production');
  let right=w.document.querySelector('.contentBox.rightBox');

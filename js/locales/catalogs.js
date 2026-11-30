@@ -1079,7 +1079,11 @@
     "6h": "6 h",
     "Village population changed": "População da aldeia alterada",
     "Last Pop Changes": "Últimas alterações de população",
-    "Last Vil Changes": "Últimas alterações de aldeias"
+    "Last Vil Changes": "Últimas alterações de aldeias",
+    "Actions": "Ações",
+    "Add Future Village": "Adicionar aldeia futura",
+    "Start": "Início",
+    "Toggle all eligible 24/7 celebrations": "Selecionar ou desselecionar todas as celebrações 24/7 disponíveis"
   },
   "es-ES": {
     "Language": "Idioma",
@@ -2159,7 +2163,11 @@
     "6h": "6 h",
     "Village population changed": "Población de la aldea modificada",
     "Last Pop Changes": "Últimos cambios de población",
-    "Last Vil Changes": "Últimos cambios de aldeas"
+    "Last Vil Changes": "Últimos cambios de aldeas",
+    "Actions": "Acciones",
+    "Add Future Village": "Añadir aldea futura",
+    "Start": "Inicio",
+    "Toggle all eligible 24/7 celebrations": "Marcar o desmarcar todas las celebraciones 24/7 disponibles"
   },
   "fr": {
     "Language": "Langue",
@@ -3239,7 +3247,11 @@
     "6h": "6 h",
     "Village population changed": "Population du village modifiée",
     "Last Pop Changes": "Dernières variations de population",
-    "Last Vil Changes": "Dernières variations du nombre de villages"
+    "Last Vil Changes": "Dernières variations du nombre de villages",
+    "Actions": "Actions",
+    "Add Future Village": "Ajouter un village futur",
+    "Start": "Début",
+    "Toggle all eligible 24/7 celebrations": "Activer ou désactiver toutes les fêtes 24 h/24 éligibles"
   },
   "ru": {
     "Language": "Язык",
@@ -4319,7 +4331,11 @@
     "6h": "6 ч",
     "Village population changed": "Население деревни изменилось",
     "Last Pop Changes": "Последние изменения населения",
-    "Last Vil Changes": "Последние изменения числа деревень"
+    "Last Vil Changes": "Последние изменения числа деревень",
+    "Actions": "Действия",
+    "Add Future Village": "Добавить будущую деревню",
+    "Start": "Начало",
+    "Toggle all eligible 24/7 celebrations": "Включить или выключить все доступные празднования 24/7"
   },
   "cs": {
     "Language": "Jazyk",
@@ -5399,7 +5415,11 @@
     "6h": "6 h",
     "Village population changed": "Změna populace vesnice",
     "Last Pop Changes": "Poslední změny populace",
-    "Last Vil Changes": "Poslední změny počtu vesnic"
+    "Last Vil Changes": "Poslední změny počtu vesnic",
+    "Actions": "Akce",
+    "Add Future Village": "Přidat budoucí vesnici",
+    "Start": "Začátek",
+    "Toggle all eligible 24/7 celebrations": "Zapnout nebo vypnout všechny dostupné slavnosti 24/7"
   },
   "de": {
     "Language": "Sprache",
@@ -6479,7 +6499,11 @@
     "6h": "6 Std.",
     "Village population changed": "Dorfbevölkerung geändert",
     "Last Pop Changes": "Letzte Bevölkerungsänderungen",
-    "Last Vil Changes": "Letzte Änderungen der Dorfanzahl"
+    "Last Vil Changes": "Letzte Änderungen der Dorfanzahl",
+    "Actions": "Aktionen",
+    "Add Future Village": "Zukünftiges Dorf hinzufügen",
+    "Start": "Beginn",
+    "Toggle all eligible 24/7 celebrations": "Alle verfügbaren 24/7-Feiern auswählen oder abwählen"
   },
   "it": {
     "Language": "Lingua",
@@ -7559,7 +7583,11 @@
     "6h": "6 h",
     "Village population changed": "Popolazione del villaggio modificata",
     "Last Pop Changes": "Ultime variazioni popolazione",
-    "Last Vil Changes": "Ultime variazioni numero villaggi"
+    "Last Vil Changes": "Ultime variazioni numero villaggi",
+    "Actions": "Azioni",
+    "Add Future Village": "Aggiungi villaggio futuro",
+    "Start": "Inizio",
+    "Toggle all eligible 24/7 celebrations": "Seleziona o deseleziona tutte le celebrazioni 24/7 disponibili"
   },
   "pl": {
     "Language": "Język",
@@ -8639,7 +8667,11 @@
     "6h": "6 godz.",
     "Village population changed": "Zmiana populacji wioski",
     "Last Pop Changes": "Ostatnie zmiany populacji",
-    "Last Vil Changes": "Ostatnie zmiany liczby wiosek"
+    "Last Vil Changes": "Ostatnie zmiany liczby wiosek",
+    "Actions": "Działania",
+    "Add Future Village": "Dodaj przyszłą osadę",
+    "Start": "Początek",
+    "Toggle all eligible 24/7 celebrations": "Zaznacz lub odznacz wszystkie dostępne uroczystości 24/7"
   },
   "ro": {
     "Language": "Limbă",
@@ -9719,7 +9751,11 @@
     "6h": "6 h",
     "Village population changed": "Populația satului s-a schimbat",
     "Last Pop Changes": "Ultimele schimbări de populație",
-    "Last Vil Changes": "Ultimele schimbări ale numărului de sate"
+    "Last Vil Changes": "Ultimele schimbări ale numărului de sate",
+    "Actions": "Acțiuni",
+    "Add Future Village": "Adaugă un sat viitor",
+    "Start": "Început",
+    "Toggle all eligible 24/7 celebrations": "Bifează sau debifează toate sărbătorile 24/7 disponibile"
   }
 };
 })();

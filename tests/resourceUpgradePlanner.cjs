@@ -221,11 +221,11 @@ async function worldSpeedChecks() {
   assert.ok(Math.abs(5420 / gainX1 / 5 - 5420 / gainX5) < 1e-9); checks++;
   const x5Plan = env.api.calculate();
   equal(x5Plan.startState.speed, 5);
-  const orderAtX5 = x5Plan.results.map(row => [row.kind, row.resource || row.building, row.index, row.toLevel]);
+  const orderAtX5 = Array.from(x5Plan.results, row => [row.kind, row.resource || row.building, row.index ?? null, row.toLevel]);
   env.document.documentElement = { getAttribute: () => null };
   await env.api.setState({ ...raw, speed: 1 });
   const x1Plan = env.api.calculate();
-  const orderAtX1 = x1Plan.results.map(row => [row.kind, row.resource || row.building, row.index, row.toLevel]);
+  const orderAtX1 = Array.from(x1Plan.results, row => [row.kind, row.resource || row.building, row.index ?? null, row.toLevel]);
   equal(orderAtX5, orderAtX1); // Ranking logic is unchanged by speed.
 
   // MAIN-world script publishes the game's authoritative TG_SPEED value

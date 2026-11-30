@@ -1,0 +1,11 @@
+storage
+Saves APES preferences, scan history, reports, plans and backup copies in this browser so users can return to their saved tools and data.
+
+unlimitedStorage
+Allows larger local collections of archived reports, scan history and backup snapshots without the default extension storage limit.
+
+downloads
+Saves optional daily JSON backup files to the user's download location and checks completion or failure for those APES backup downloads. Daily JSON downloads are off by default and can be enabled in Backup & Restore.
+
+Game page access
+APES reads Travian Kingdoms pages to display dashboards, collect requested scans, calculate plans and add its controls. Saved APES tool data is stored locally in the browser.
