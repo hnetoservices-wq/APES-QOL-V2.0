@@ -21,7 +21,7 @@ const apesHtml_storageManager = window.APES?.i18n?.html || ((s, ...v) => String.
   const escapeHtml = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
   function isApesKey(key) {
     const value = String(key || '').toLowerCase();
-    return PREFIXES.some(prefix => value.startsWith(prefix));
+    return !value.startsWith('apes_backup_') && PREFIXES.some(prefix => value.startsWith(prefix));
   }
   function isCurrentServerExtensionKey(key) {
     const value = String(key || '').toLowerCase();

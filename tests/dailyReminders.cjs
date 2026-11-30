@@ -309,7 +309,7 @@ function setup({ store = new Map(), server = 'trickandtreat.kingdoms.com', playe
   colors.dom.window.close();
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'))), content = manifest.content_scripts.find(entry => entry.js.includes('js/features/dailyReminders.js'));
   ok(content); ok(content.js.indexOf('js/modules/dailyReminders/schedule.js') < content.js.indexOf('js/features/dailyReminders.js'));
-  ok(content.css.includes('css/features/dailyReminders.css')); eq(manifest.permissions, ['storage', 'unlimitedStorage']);
+  ok(content.css.includes('css/features/dailyReminders.css')); eq(manifest.permissions, ['storage', 'unlimitedStorage', 'downloads']);
   const settingsSource = fs.readFileSync(path.join(root, 'js/ui/menu.js'), 'utf8');
   ok(settingsSource.slice(settingsSource.indexOf('const ADVANCED_FEATURES'), settingsSource.indexOf('const KINGDOM_MANAGEMENT_FEATURES')).includes("key: 'dailyReminders'"));
   ok(!settingsSource.slice(settingsSource.indexOf('const BASIC_FEATURES'), settingsSource.indexOf('const ADVANCED_FEATURES')).includes("key: 'dailyReminders'"));
