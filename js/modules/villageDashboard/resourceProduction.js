@@ -136,8 +136,7 @@
   }
 
   function productionHistory(saved) {
-    // Older versions retained one reading per village, not a dated history.
-    // Keep that real reading; account totals cannot be split into villages.
+    // Preserve a latest village reading from versions without a dedicated history.
     const records = Array.isArray(saved?.productionHistory) ? saved.productionHistory :
       completeProduction(saved?.production) ? [{ timestamp: saved.scannedAt, production: saved.production }] : [];
     const dated = new Map();
@@ -150,7 +149,15 @@
   }
 
   function historyForVillage(villageId) {
-    return productionHistory(readStore().villages?.[String(villageId)]);
+    const id = String(villageId || '');
+    if (!/^\d+$/.test(id)) return [];
+    // Early Account Overview scans kept the individual breakdown before later
+    // builds switched to totals only. Existing rows retain those optional fields.
+    // Recover actual per-village readings; never infer them from account totals.
+    const legacy = scanHistory().map(scan => ({ timestamp: scan.timestamp, production: scan.perVillage?.[id] }));
+    const current = productionHistory(readStore().villages?.[id]);
+    // Dedicated village readings win if two sources have the same timestamp.
+    return productionHistory({ productionHistory: [...legacy, ...current] });
   }
 
   function save(villageId, production, currentStock = null, recordHistory = false) {

@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const resources = ['wood', 'clay', 'iron', 'crop'];
 const ids = Array.from({ length: 10 }, (_, index) => 11 + index);
-const troopCounts = [[100, 0, 10, 0, 5, 0, 0, 0, 0, 0], [300, 0, 0, 0, 0, 1, 0, 0, 0, 0]];
+const troopCounts = [[100, 12, 10, 2, 5, 3, 4, 1, 0, 0], [300, 0, 0, 0, 0, 1, 0, 0, 0, 0]];
 const villages = [101, 102].map((id, index) => ({
   villageId: String(id), name: index === 0 ? '01. Caesar' : '02. Maurice', playerId: 42, tribeId: 2, population: 1000,
   stationaryTroops: [{ playerId: 42, units: troopCounts[index] }]
@@ -91,6 +91,31 @@ const villages = [101, 102].map((id, index) => ({
   assert.equal(api.capture(), true);
   assert.equal(api.get('101').production.crop, -450, 'Failed reading can be retried successfully');
   assert.equal(api.historyForVillage('101').length, length, 'Live refreshes do not flood the dated scan history');
+  // Early Account Overview versions persisted perVillage before switching to
+  // totals-only rows. Recover real old readings without fabricating the gaps.
+  const accountKey = 'apes_qol_account_resource_production_history_v1:test.kingdoms.com:42';
+  const accountRows = JSON.parse(w.localStorage.getItem(accountKey));
+  const totalFields = { captured: 2, villages: 2, complete: true, totals: { wood: 999999, clay: 999999, iron: 999999, crop: 999999 } };
+  accountRows.push(
+    { ...totalFields, timestamp: now - 3 * 86400000, perVillage: { 101: { wood: 10, clay: 20, iron: 30, crop: -40 }, 102: { wood: 777777, clay: 777777, iron: 777777, crop: 777777 } } },
+    { ...totalFields, timestamp: now - 2 * 86400000 + 1000, captured: 1, complete: false, perVillage: { 101: { wood: 11, clay: 21, iron: 31, crop: -41 } } },
+    { ...totalFields, timestamp: api.historyForVillage('101')[0].timestamp, perVillage: { 101: { wood: 777, clay: 777, iron: 777, crop: 777 } } },
+    { ...totalFields, timestamp: now - 4 * 86400000, perVillage: { 101: { wood: 10, clay: 20, iron: 30, crop: null } } },
+    { ...totalFields, timestamp: now - 4 * 86400000 + 1000, perVillage: { 102: { wood: 777777, clay: 777777, iron: 777777, crop: 777777 } } }
+  );
+  const oldAccountJson = JSON.stringify(accountRows);
+  w.localStorage.setItem(accountKey, oldAccountJson);
+  const villageJson = w.localStorage.getItem(key('42'));
+  const recovered = api.historyForVillage('101');
+  assert.equal(recovered.length, length + 2, 'Valid older breakdowns are merged; totals-only and incomplete village values are skipped');
+  assert.equal(recovered[0].production.crop, -40);
+  assert.equal(recovered[1].production.crop, -41, 'A valid village reading remains usable even when another village failed in that account scan');
+  assert.equal(recovered[2].production.crop, 400, 'Dedicated village reading wins over the same legacy timestamp');
+  assert.equal(w.localStorage.getItem(accountKey), oldAccountJson, 'Recovering history does not rewrite the original account records');
+  assert.equal(w.localStorage.getItem(key('42')), villageJson);
+  player = '99';
+  assert.equal(api.historyForVillage('101').length, 1, 'Older breakdowns stay within their account');
+  player = '42';
   for (const file of ['expandedVillageIntel.js', 'expandedVillageIntelUiFix.js', 'expandedVillageIntelLayout.js', 'expandedVillageInteractionGuard.js', 'expandedVillageRefinementsSafe.js', 'accountOverview.js']) {
     w.eval(read('js/modules/villageDashboard/' + file));
   }
@@ -111,16 +136,21 @@ const villages = [101, 102].map((id, index) => ({
   assert.equal(detail.querySelector('.apes-vd-intel-units'), null, 'Unit counter is removed from markup');
   assert.equal(detail.querySelector('.apes-vd-resource-card'), null, 'Old resource percentage card is not recreated');
   const grid = detail.querySelector('.apes-vd-intel-grid-history');
-  assert.deepEqual([...grid.children].map(node => node.className), ['apes-vd-intel-controls', 'apes-vd-development', 'apes-vd-defense-donut-card', 'apes-vd-dev-card apes-vd-production-development', 'apes-vd-contribution']);
+  assert.deepEqual([...grid.children].map(node => node.className), ['apes-vd-intel-controls', 'apes-vd-development', 'apes-vd-intel-summary']);
+  const summary = grid.querySelector('.apes-vd-intel-summary');
+  assert.deepEqual([...summary.children].map(node => node.className), ['apes-vd-defense-donut-card', 'apes-vd-dev-card apes-vd-production-development', 'apes-vd-contribution']);
+  assert.equal(w.getComputedStyle(summary).gridTemplateColumns, '300px minmax(0,1fr) 260px', 'Compact side cards flank the wider production graph');
   assert.equal(w.getComputedStyle(grid.querySelector('.apes-vd-development')).gridTemplateColumns, 'repeat(2,minmax(0,1fr))');
   assert.match(detail.querySelector('.apes-vd-defense-donut-title').textContent, /Army Composition/);
   const chart = detail.querySelector('.apes-vd-production-development');
   assert.equal(chart.querySelectorAll('polyline').length, 5, 'Village chart has four resources plus Total');
   assert.match(chart.textContent, /01\. Caesar/);
   assert.doesNotMatch(chart.textContent, /Account totals|999,999|02\. Maurice/);
+  assert.doesNotMatch(chart.textContent, /777,777/);
+  assert.match(chart.querySelector('svg').textContent, /Wood: 10\/h/, 'Village graph includes the recovered historical breakdown');
   assert.match(chart.textContent, /-450\/h/);
   assert.match(chart.querySelector('svg').textContent, /Total: 300\/h/, 'Village total sums its own resources, including negative crop');
-  assert.equal(detail.querySelectorAll('.apes-vd-contribution-row').length, 3, 'Contribution shows only units this village has');
+  assert.equal(detail.querySelectorAll('.apes-vd-contribution-row').length, 8, 'Contribution shows only units this village has');
   assert.match(detail.querySelector('.apes-vd-contribution-row').title, /100 of 400 account-wide/);
   // Role changes still filter military charts, with composition retained below.
   const role = detail.querySelector('.apes-vd-role-select'); role.value = 'Defense';
