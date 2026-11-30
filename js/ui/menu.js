@@ -128,7 +128,7 @@ const ADVANCED_FEATURES = [{
   key: 'barracks24hPlanner',
   name: '24h Training Planner',
   icon: '⌛',
-  description: 'Replaces Barracks and Stables unit descriptions with 24-hour troop counts, wood/clay/iron costs, and the average resources per hour.'
+  description: 'Replaces unit descriptions in Barracks, Stables, Great Barracks and Great Stables with 24-hour troop counts, wood/clay/iron costs, and the average resources per hour.'
 }, {
   id: 'qol-chk-npc-calc',
   key: 'npcCalculator',

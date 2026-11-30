@@ -1,4 +1,4 @@
-/* APES QoL — Barracks & Stable 24-hour training cost summary.
+/* APES QoL — Barracks, Stables and their Great variants: 24-hour training cost summary.
  * Read-only: uses Travian's displayed per-unit duration and unit costs.
  * Does not train, queue, purchase, or transmit anything.
  */
@@ -7,7 +7,9 @@
   const FLAG = '__APES_QOL_BARRACKS_DAY_PLANNER__';
   const STORAGE_KEY = 'qol_barracks24hPlanner';
   const BUILDING_SELECTOR = '.building.buildingType19 .buildingDetails.trainTroops .contentBox.unitList, ' +
-    '.building.buildingType20 .buildingDetails.trainTroops .contentBox.unitList';
+    '.building.buildingType20 .buildingDetails.trainTroops .contentBox.unitList, ' +
+    '.building.buildingType29 .buildingDetails.trainTroops .contentBox.unitList, ' +
+    '.building.buildingType30 .buildingDetails.trainTroops .contentBox.unitList';
   const ORIGINAL_CLASS = 'qol-training24-original';
   const PLAN_CLASS = 'qol-training24-plan';
   if (window[FLAG]) return;
@@ -44,7 +46,7 @@
     return Number.isSafeInteger(number) ? number : null;
   }
 
-  function unitCosts(info, footer) {
+  function unitCosts(info, footer, costMultiplier) {
     const unitId = info.querySelector('.unitHeader .unitIcon[data]')?.getAttribute('data');
     if (!unitId || !/^\d+$/.test(unitId)) return null;
     const gameUnit = window.Travian?.Config?.troopConfig?.[unitId];
@@ -55,9 +57,9 @@
       // The rendered game cost wins over the static troop configuration:
       // live worlds can apply revised or special costs.
       const visible = readDom(cls);
-      return visible === null
-        ? resourceNumber(gameUnit?.costs?.[key])
-        : visible;
+      if (visible !== null) return visible;
+      const base = resourceNumber(gameUnit?.costs?.[key]);
+      return base === null ? null : base * costMultiplier;
     };
     const wood = cost('1', 'woodValue');
     const clay = cost('2', 'clayValue');
@@ -104,11 +106,11 @@
     return a;
   }
 
-  function quantityFromUnitConfig(costs) {
+  function quantityFromUnitConfig(costs, costMultiplier) {
     const config = window.Travian?.Config?.troopConfig?.[costs.unitId]?.costs;
     if (!config) return null;
     const entries = [['wood', '1'], ['clay', '2'], ['iron', '3']]
-      .map(([key, id]) => ({ amount: costs[key], base: resourceNumber(config[id]) }))
+      .map(([key, id]) => ({ amount: costs[key], base: resourceNumber(config[id]) * costMultiplier }))
       .filter(item => item.base > 0 && item.amount > 0);
     if (entries.length < 2) return null;
     const gcd = entries.reduce((value, item) => commonDivisor(value, item.amount), 0);
@@ -134,14 +136,19 @@
     return best?.count || null;
   }
 
-  function unitFigures(info, footer) {
+  function unitFigures(info, footer, costMultiplier) {
     const batchSeconds = durationFor(footer);
-    const batchCosts = unitCosts(info, footer);
+    const batchCosts = unitCosts(info, footer, costMultiplier);
     if (!batchSeconds || !batchCosts) return null;
 
     const fromInput = selectedQuantity(info, footer);
-    const fromConfig = quantityFromUnitConfig(batchCosts);
-    const count = fromConfig || fromInput || 1;
+    // Great Barracks/Stables charge triple costs. Compare against that baseline
+    // so a single troop is not mistaken for a three-troop batch. Displayed costs
+    // still win, including the live world's resource discounts.
+    const fromConfig = quantityFromUnitConfig(batchCosts, costMultiplier);
+    // An explicit live quantity is authoritative. Discounts can make a batch
+    // of 50 look like 45 troops when compared with undiscounted static costs.
+    const count = fromInput || fromConfig || 1;
     const costs = { unitId: batchCosts.unitId };
     for (const resource of ['wood', 'clay', 'iron']) {
       if (batchCosts[resource] % count !== 0) return null;
@@ -219,10 +226,14 @@
       const description = info?.querySelector('.description');
       const footer = root.querySelector('display-resources.costsFooter');
       if (!description || !footer) { restore(root); continue; }
-      const figures = unitFigures(info, footer);
+      const greatBarracks = root.closest('.building.buildingType29');
+      const greatStable = root.closest('.building.buildingType30');
+      const costMultiplier = greatBarracks || greatStable ? 3 : 1;
+      const figures = unitFigures(info, footer, costMultiplier);
       if (!figures) { restore(root); continue; }
       const { seconds, costs } = figures;
-      const buildingName = root.closest('.building.buildingType20') ? 'Stable' : 'Barracks';
+      const buildingName = greatBarracks ? 'Great Barracks' : greatStable ? 'Great Stable' :
+        root.closest('.building.buildingType20') ? 'Stable' : 'Barracks';
       const key = [buildingName, costs.unitId, seconds, costs.wood, costs.clay, costs.iron].join('|');
       let plan = description.parentElement?.querySelector('.' + PLAN_CLASS);
       // Handle Angular replacing the selected unit's info panel without leaking
