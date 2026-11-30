@@ -4,6 +4,12 @@ APES QoL 2.0 is the current generation of the APES Travian Kingdoms browser exte
 
 The original v1 extension remains in its own repository. This repository contains the v2 architecture and the actively maintained feature set.
 
+## Community contributions
+
+APES QoL welcomes bug reports and community Pull Requests, subject to maintainer review. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [the collaboration policy](docs/COLLABORATION_AND_RELEASES.md).
+
+> **Unofficial extension and game-rule caution:** APES QoL is not affiliated with or approved by Travian Games. Automation is not accepted in official contributions. Travian Kingdoms rules also restrict some third-party scanning and village-information functionality; using an extension may carry account risk. See [Game rules and contribution review](docs/GAME_RULES_REVIEW.md). Do not assume a feature is permitted simply because it is read-only or manually initiated.
+
 ## Current phase
 
 **2.0.193 — Public Beta**
