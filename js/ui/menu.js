@@ -665,7 +665,7 @@ function bindThemeControls(modalContainer) {
 }
 function isQolStorageKey(key) {
   const normalized = String(key || '').toLowerCase();
-  return QOL_STORAGE_PREFIXES.some(prefix => normalized.startsWith(prefix));
+  return !normalized.startsWith('apes_backup_') && QOL_STORAGE_PREFIXES.some(prefix => normalized.startsWith(prefix));
 }
 function isQolPreferenceStorageKey(key) {
   return QOL_PREFERENCE_STORAGE_KEYS.has(key) || /^qol_keybind_/i.test(key);

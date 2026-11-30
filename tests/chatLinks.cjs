@@ -114,7 +114,7 @@ const gyazo = 'https://gyazo.com/feb6cd9465305a8c1357e454080a59d8';
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json')));
   const content = manifest.content_scripts.find(entry => entry.js.includes('js/features/chatLinks.js'));
   ok(content); ok(content.js.indexOf('js/ui/menu.js') < content.js.indexOf('js/features/chatLinks.js'));
-  ok(content.css.includes('css/features/chatLinks.css')); eq(manifest.permissions, ['storage', 'unlimitedStorage']);
+  ok(content.css.includes('css/features/chatLinks.css')); eq(manifest.permissions, ['storage', 'unlimitedStorage', 'downloads']);
   const menu = fs.readFileSync(path.join(root, 'js/ui/menu.js'), 'utf8');
   const basic = menu.slice(menu.indexOf('const BASIC_FEATURES'), menu.indexOf('const ADVANCED_FEATURES'));
   ok(basic.includes("key: 'chatLinks'"));
