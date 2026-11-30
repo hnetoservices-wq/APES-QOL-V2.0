@@ -19,9 +19,11 @@
   }
 
   function playerId() {
+    const resolved = window.APES?.context?.getPlayerId?.();
+    if (resolved !== undefined) return /^[1-9]\d*$/.test(String(resolved)) ? String(resolved) : '';
     const villages = window.APES_VILLAGE_PALETTE?.getVillages?.() || [];
-    const direct = villages.find(village => Number.isFinite(Number(village?.playerId)))?.playerId;
-    return Number.isFinite(Number(direct)) ? String(direct) : '';
+    const direct = villages.find(village => /^[1-9]\d*$/.test(String(village?.playerId)))?.playerId;
+    return direct == null ? '' : String(direct);
   }
 
   function storageKey() {
@@ -128,12 +130,44 @@
     return stock;
   }
 
-  function save(villageId, production, currentStock = null) {
+  function completeProduction(production) {
+    return production && RESOURCE_DEFS.every(({ key }) => production[key] !== '' &&
+      production[key] != null && Number.isFinite(Number(production[key])));
+  }
+
+  function productionHistory(saved) {
+    // Older versions retained one reading per village, not a dated history.
+    // Keep that real reading; account totals cannot be split into villages.
+    const records = Array.isArray(saved?.productionHistory) ? saved.productionHistory :
+      completeProduction(saved?.production) ? [{ timestamp: saved.scannedAt, production: saved.production }] : [];
+    const dated = new Map();
+    for (const record of records) {
+      const timestamp = Number(record?.timestamp);
+      if (!(timestamp > 0) || !Number.isFinite(timestamp) || !completeProduction(record?.production)) continue;
+      dated.set(timestamp, { timestamp, production: Object.fromEntries(RESOURCE_DEFS.map(({ key }) => [key, Number(record.production[key])])) });
+    }
+    return [...dated.values()].sort((a, b) => a.timestamp - b.timestamp);
+  }
+
+  function historyForVillage(villageId) {
+    return productionHistory(readStore().villages?.[String(villageId)]);
+  }
+
+  function save(villageId, production, currentStock = null, recordHistory = false) {
     const id = String(villageId || '');
     if (!/^\d+$/.test(id) || !production || typeof production !== 'object') return false;
     const store = readStore();
     const previous = store.villages[id] || {};
     const now = Date.now();
+    const history = productionHistory(previous);
+    // Keep explicit Scan Now points, plus a first real reading for new villages.
+    // Live resource-bar refreshes update the cache without filling history with
+    // a new point every time a training queue changes crop consumption.
+    if (completeProduction(production) && (recordHistory || !history.length)) {
+      const reading = { timestamp: now, production: Object.fromEntries(RESOURCE_DEFS.map(({ key }) => [key, Number(production[key])])) };
+      if (history.at(-1)?.timestamp === now) history[history.length - 1] = reading;
+      else history.push(reading);
+    }
     const next = {
       ...previous,
       production: {
@@ -141,6 +175,7 @@
         ...production
       },
       scannedAt: now,
+      productionHistory: history,
       ...(currentStock ? { stock: currentStock, stockRates: { ...production }, stockAt: now } : {})
     };
     store.villages[id] = next;
@@ -160,10 +195,11 @@
     const production = readCurrentProduction();
     if (!production) return false;
 
-    const signature = `${villageId}:${RESOURCE_DEFS.map(item => production[item.key] ?? '').join(':')}`;
+    const signature = `${storageKey()}:${villageId}:${RESOURCE_DEFS.map(item => production[item.key] ?? '').join(':')}`;
     if (signature === lastSignature) return true;
+    if (!save(villageId, production, readCurrentStock())) return false;
     lastSignature = signature;
-    return save(villageId, production, readCurrentStock());
+    return true;
   }
 
   function captureForScan(expectedVillageId) {
@@ -173,7 +209,7 @@
         !document.getElementById('resourceBar')) return null;
     const production=readCurrentProduction();
     if (!production || RESOURCE_DEFS.some(resource=>!Number.isFinite(production[resource.key]))) return null;
-    if (!save(villageId,production,readCurrentStock())) return null;
+    if (!save(villageId,production,readCurrentStock(),true)) return null;
     return {villageId,production,capturedAt:Date.now()};
   }
 
@@ -246,6 +282,7 @@
     captureForScan,
     recordScan,
     scanHistory,
+    historyForVillage,
     get: villageId => readStore().villages?.[String(villageId || '')] || null,
     all: () => ({ ...(readStore().villages || {}) })
   });

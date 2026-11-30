@@ -30,13 +30,6 @@ const apesHtml_expandedVillageRefinementsSafe = window.APES?.i18n?.html || ((s, 
       3: [0,1,2,3,4,5,6,7]
     })
   });
-  const RESOURCES = Object.freeze([
-    { key: 'wood', label: 'Wood', short: 'W' },
-    { key: 'clay', label: 'Clay', short: 'C' },
-    { key: 'iron', label: 'Iron', short: 'I' },
-    { key: 'crop', label: 'Crop', short: 'Cr' }
-  ]);
-
   let patchQueued = false;
 
   function esc(value) {
@@ -172,75 +165,12 @@ const apesHtml_expandedVillageRefinementsSafe = window.APES?.i18n?.html || ((s, 
     card.innerHTML = apesHtml_expandedVillageRefinementsSafe`<div class="apes-vd-dev-title"><strong>Army Development</strong><span>${esc(subtitle)}</span></div>${body}`;
   }
 
-  function resourceRowsHtml(villageId) {
-    const api = window.APES?.villageResourceProduction;
-    const currentSaved = api?.get?.(villageId) || null;
-    const current = currentSaved?.production && typeof currentSaved.production === 'object' ? currentSaved.production : null;
-    if (!current) return apesHtml_expandedVillageRefinementsSafe`<div class="apes-vd-resource-empty">Run Scan Army to collect resource production.</div>`;
-
-    const all = api?.all?.() || {};
-    const totals = Object.fromEntries(RESOURCES.map(resource => [resource.key, 0]));
-    Object.values(all).forEach(saved => {
-      const production = saved?.production || {};
-      RESOURCES.forEach(resource => {
-        const value = Number(production[resource.key]);
-        if (Number.isFinite(value) && value > 0) totals[resource.key] += value;
-      });
-    });
-
-    return RESOURCES.map(resource => {
-      const value = Number(current[resource.key]);
-      const finite = Number.isFinite(value);
-      const positive = finite ? Math.max(0, value) : 0;
-      const total = Math.max(0, Number(totals[resource.key]) || 0);
-      const pct = total > 0 ? Math.max(0, Math.min(100, positive / total * 100)) : 0;
-      const pctText = total > 0 ? `${pct < 0.1 && pct > 0 ? '<0.1' : pct.toFixed(pct >= 10 ? 0 : 1)}%` : '—';
-      const productionText = finite ? `${formatCompact(value)}/h` : '—';
-      return apesHtml_expandedVillageRefinementsSafe`<div class="apes-vd-resource-row" title="${esc(resource.label)}: ${esc(productionText)} · ${esc(pctText)} of positive scanned account production"><span class="apes-vd-resource-icon ${resource.key}" aria-label="${esc(resource.label)}">${esc(resource.short)}</span><span class="apes-vd-resource-bar"><i style="width:${pct.toFixed(2)}%"></i></span><span class="apes-vd-resource-values"><strong>${pctText}</strong><em>${esc(productionText)}</em></span></div>`;
-    }).join('');
-  }
-
-  function patchSide(detail) {
-    const villageId = String(detail?.dataset?.villageId || '');
-    if (!villageId) return;
-    const aside = detail.querySelector('.apes-vd-intel-grid-history > .apes-vd-contribution');
-    if (!aside) return;
-
-    let accountCard = aside.querySelector(':scope > .apes-vd-account-card');
-    let resourceCard = aside.querySelector(':scope > .apes-vd-resource-card');
-
-    if (!accountCard || !resourceCard) {
-      const title = aside.querySelector(':scope > .apes-vd-contribution-title');
-      const list = aside.querySelector(':scope > .apes-vd-contribution-list');
-      if (!title || !list) return;
-
-      aside.classList.add('apes-vd-side-stack');
-      accountCard = document.createElement('section');
-      accountCard.className = 'apes-vd-side-card apes-vd-account-card';
-      accountCard.append(title, list);
-
-      resourceCard = document.createElement('section');
-      resourceCard.className = 'apes-vd-side-card apes-vd-resource-card';
-      resourceCard.innerHTML = apesHtml_expandedVillageRefinementsSafe`<div class="apes-vd-resource-title"><strong>Resource Production</strong><span>Village share of scanned account production</span></div><div class="apes-vd-resource-list"></div>`;
-      aside.replaceChildren(accountCard, resourceCard);
-    }
-
-    const resourceList = resourceCard.querySelector('.apes-vd-resource-list');
-    if (!resourceList) return;
-    const html = resourceRowsHtml(villageId);
-    if (resourceList.__apesResourceHtml !== html) {
-      resourceList.__apesResourceHtml = html;
-      resourceList.innerHTML = html;
-    }
-  }
-
   function patchAll() {
     patchQueued = false;
     const overlay = document.getElementById(OVERLAY_ID);
     if (!overlay?.classList.contains('open')) return;
     overlay.querySelectorAll('.apes-vd-expanded-intel').forEach(detail => {
       patchArmyGraph(detail);
-      patchSide(detail);
     });
   }
 
@@ -258,7 +188,6 @@ const apesHtml_expandedVillageRefinementsSafe = window.APES?.i18n?.html || ((s, 
   }, true);
 
   window.addEventListener('apes_vd_army_history_updated', () => schedulePatch(0));
-  window.addEventListener('apes_vd_resource_production_updated', () => schedulePatch(0));
   window.addEventListener('apes_vd_smithy_levels_updated', () => schedulePatch(0));
 
   window.setInterval(() => schedulePatch(0), 900);

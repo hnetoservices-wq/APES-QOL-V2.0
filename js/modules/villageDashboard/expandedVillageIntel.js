@@ -428,16 +428,6 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
     return apesHtml_expandedVillageIntel`<span class="apes-vd-unit-icon-wrap" title="${esc(name)}" aria-label="${esc(name)}"><i class="unitSmall ${tribeClass} unitType${index + 1}" data-unit-id="${absoluteId}" aria-hidden="true"></i></span>`;
   }
 
-  function unitRowsHtml(village, counts) {
-    const data = UNIT_DATA[Number(village?.tribeId)] || [];
-    const rows = counts.map((count, index) => ({ count: Number(count) || 0, index, name: data[index]?.[0] || `Unit ${index + 1}` }))
-      .filter(item => item.count > 0)
-      .sort((a, b) => b.count - a.count || a.index - b.index)
-      .map(item => apesHtml_expandedVillageIntel`<tr data-apes-unit-name="${esc(item.name)}"><td>${unitIconHtml(village, item.index, item.name)}</td><td>${esc(formatInt(item.count))}</td></tr>`)
-      .join('');
-    return rows || apesHtml_expandedVillageIntel`<tr><td colspan="2" class="apes-vd-intel-empty">No own troops found.</td></tr>`;
-  }
-
   function niceMaximum(value) {
     const raw = Math.max(1, Number(value) || 1);
     const magnitude = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -528,22 +518,6 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
 
   function donutHtml(village, counts, role) {
     const tribe = Number(village?.tribeId);
-    if (role === 'Defense') {
-      const power = powerSummary(village, counts || []);
-      const total = power.defInf + power.defCav;
-      const p1 = total > 0 ? power.defInf / total * 100 : 50;
-      return apesHtml_expandedVillageIntel`
-        <section class="apes-vd-defense-donut-card">
-          <div class="apes-vd-defense-donut-title">Defensive Power by Type</div>
-          <div class="apes-vd-defense-donut-body">
-            <div class="apes-vd-defense-donut defense" style="--p1:${p1.toFixed(2)}%"></div>
-            <div class="apes-vd-defense-donut-legend">
-              <div><i class="inf"></i><span>Anti Infantry</span><strong>${esc(formatInt(power.defInf))}</strong></div>
-              <div><i class="cav"></i><span>Anti Cavalry</span><strong>${esc(formatInt(power.defCav))}</strong></div>
-            </div>
-          </div>
-        </section>`;
-    }
 
     const infantry = categoryCount(counts, INFANTRY_INDEXES[tribe]);
     const cavalry = categoryCount(counts, CAVALRY_INDEXES[tribe]);
@@ -565,7 +539,7 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
 
     return apesHtml_expandedVillageIntel`
       <section class="apes-vd-defense-donut-card">
-        <div class="apes-vd-defense-donut-title">${role === 'Offense' ? 'Offensive Army Composition' : 'Support Army Composition'}</div>
+        <div class="apes-vd-defense-donut-title">${role === 'Offense' ? 'Offensive Army Composition' : role === 'Defense' ? 'Defensive Army Composition' : 'Support Army Composition'}</div>
         <div class="apes-vd-defense-donut-body">
           <div class="apes-vd-defense-donut composition" style="--p1:${c1.toFixed(2)}%;--p2:${c2.toFixed(2)}%;--p3:${c3.toFixed(2)}%"></div>
           <div class="apes-vd-defense-donut-legend">
@@ -601,6 +575,14 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
     return 'Scan Army';
   }
 
+  function productionDevelopmentHtml(village) {
+    const history = window.APES?.villageResourceProduction?.historyForVillage?.(village.villageId) || [];
+    const chart = window.APES_ACCOUNT_OVERVIEW?.resourceDevelopmentHtml;
+    const body = chart ? chart(history.map(reading => ({ timestamp: reading.timestamp, totals: reading.production })), { villageName: village.name || 'Village' }) :
+      '<div class="apes-vd-dev-empty">Loading village production history…</div>';
+    return `<section class="apes-vd-dev-card apes-vd-production-development">${body}</section>`;
+  }
+
   function detailHtml(village) {
     const current = troopCounts(village);
     const scans = historyForVillage(village?.villageId);
@@ -633,22 +615,19 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
         </div>
       </div>
       <div class="apes-vd-intel-grid apes-vd-intel-grid-history">
-        <section class="apes-vd-intel-left">
+        <div class="apes-vd-intel-controls">
           <div class="apes-vd-intel-type">
             <span>Village Type</span>
             <select class="apes-vd-role-select" data-apes-vd-role="${esc(village?.villageId)}" aria-label="Village type">${roleOptions}</select>
           </div>
-          <table class="apes-vd-intel-table apes-vd-intel-units">
-            <thead><tr><th>Unit</th><th>Count</th></tr></thead>
-            <tbody>${unitRowsHtml(village, current.counts)}</tbody>
-          </table>
           <div class="apes-vd-intel-source">Troops: ${esc(current.source)} · History: ${scans.length} daily scan${scans.length === 1 ? '' : 's'}${latest ? ` · Last: ${esc(fullScanDate(latest.timestamp))}` : ''}</div>
-          ${donutHtml(village, current.counts, role)}
-        </section>
+        </div>
         <section class="apes-vd-development">
           ${developmentCard('Army Development', 'Each troop type keeps the same color across scans.', scans, army)}
           ${developmentCard('Power Development', role === 'Offense' ? 'Offensive power' : role === 'Defense' ? 'Anti Infantry + Anti Cavalry defensive power' : 'Support villages track composition rather than combat power.', scans, powerLines, role === 'Support' ? 'Support villages do not use the combat-power graph.' : '')}
         </section>
+        ${donutHtml(village, current.counts, role)}
+        ${productionDevelopmentHtml(village)}
         <aside class="apes-vd-contribution">
           <div class="apes-vd-contribution-title"><strong>Account Contribution</strong><span>This village's share of each troop type</span></div>
           <div class="apes-vd-contribution-list">${contributionHtml(village, current.counts)}</div>

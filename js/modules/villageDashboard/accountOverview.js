@@ -141,18 +141,19 @@ const apesHtml_accountOverview = window.APES?.i18n?.html || ((s, ...v) => String
     return {rows,total,scanned,villages:villages.length,oldest,latest};
   }
 
-  function resourceDevelopmentHtml(history) {
+  function resourceDevelopmentHtml(history, options = {}) {
+    const village = options.villageName !== undefined;
     const all=Array.isArray(history)?history:[];
-    const records=all.filter(row=>row?.complete===true &&
-      Number(row?.captured)>0 && Number(row.captured)===Number(row.villages) &&
+    const records=all.filter(row=>(village || (row?.complete===true &&
+      Number(row?.captured)>0 && Number(row.captured)===Number(row.villages))) &&
       RESOURCE_TYPES.every(resource=>num(row?.totals?.[resource.key])!==null));
     const last=all.at(-1);
-    const note=last && !last.complete ? `Latest scan partial: ${fmt(last.captured)}/${fmt(last.villages)} villages; excluded from graph.` : '';
+    const note=!village && last && !last.complete ? `Latest scan partial: ${fmt(last.captured)}/${fmt(last.villages)} villages; excluded from graph.` : '';
     const heading=apesHtml_accountOverview`<div class="apes-ao-resource-trend-head">
       <strong>Resource Production Development</strong>
-      <small>Account totals per hour · ${records.length} complete scan${records.length===1?'':'s'}</small></div>`;
+      <small>${village ? `${safe(options.villageName)} · Production per hour · ${records.length} saved reading${records.length===1?'':'s'}` : `Account totals per hour · ${records.length} complete scan${records.length===1?'':'s'}`}</small></div>`;
     if(!records.length) return apesHtml_accountOverview`<div class="apes-ao-resource-trend">${heading}
-      <div class="apes-ao-resource-empty">No complete production scans yet. Use Scan Now to record the first snapshot.</div>
+      <div class="apes-ao-resource-empty">${village ? 'No production history for this village yet. Use Scan Now to record its first reading.' : 'No complete production scans yet. Use Scan Now to record the first snapshot.'}</div>
       ${note?apesHtml_accountOverview`<small class="apes-ao-caveat">${safe(note)}</small>`:''}</div>`;
     const W=700,H=150,L=55,R=13,T=13,B=26,PW=W-L-R,PH=H-T-B;
     let minimum=0,maximum=0;
@@ -200,9 +201,9 @@ const apesHtml_accountOverview = window.APES?.i18n?.html || ((s, ...v) => String
         <em>${current>0?'+':''}${safe(fmt(current))}/h</em></span>`;
     }).join('');
     return apesHtml_accountOverview`<div class="apes-ao-resource-trend">${heading}
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Historical wood, clay, iron, crop and total production per hour">${grid}${lines}${labels}</svg>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Historical wood, clay, iron, crop and total production per hour${village ? ` for ${safe(options.villageName)}` : ''}">${grid}${lines}${labels}</svg>
       <div class="apes-ao-resource-legend">${legend}</div>
-      <small class="apes-ao-chart-foot">Each point represents one complete Scan Now pass.${records.length===1?' Scan again to build a trend.':''}</small>
+      <small class="apes-ao-chart-foot">${village ? 'Saved village readings · Use Scan Now to update the trend. Crop includes troop upkeep.' : 'Each point represents one complete Scan Now pass.'}${records.length===1?' Scan again to build a trend.':''}</small>
       ${note?apesHtml_accountOverview`<small class="apes-ao-caveat">${safe(note)}</small>`:''}</div>`;
   }
 
@@ -707,5 +708,5 @@ const apesHtml_accountOverview = window.APES?.i18n?.html || ((s, ...v) => String
   window.addEventListener('apes_vd_resource_production_updated',()=>{render();});
   window.addEventListener('apes_vd_resource_history_updated',()=>{lastRender='';render();});
   window.addEventListener('apes_vd_dashboard_scan_complete',()=>{lastRender='';render();});
-  window.APES_ACCOUNT_OVERVIEW=Object.freeze({render});
+  window.APES_ACCOUNT_OVERVIEW=Object.freeze({render, resourceDevelopmentHtml});
 })();

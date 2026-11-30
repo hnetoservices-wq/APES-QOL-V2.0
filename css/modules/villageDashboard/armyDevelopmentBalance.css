@@ -1,105 +1,91 @@
-/* APES QoL v2 — balanced expanded village military layout */
-
-/* All three columns share the same row height instead of stopping at their own content height. */
+/* Village intel: development charts, composition, village production, contribution. */
+#apes-v2-village-overlay .apes-vd-expanded-intel {
+  min-width: 0 !important;
+}
 #apes-v2-village-overlay .apes-vd-intel-grid-history {
-    align-items: stretch !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  align-items: start !important;
+  gap: 12px !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-intel-left,
-#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-development,
-#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-contribution {
-    min-height: 100% !important;
-    height: 100% !important;
-    box-sizing: border-box !important;
+#apes-v2-village-overlay .apes-vd-intel-controls {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 18px !important;
 }
-
-/* Left column: let the donut consume whatever height remains below the troop table. */
-#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-intel-left {
-    display: flex !important;
-    flex-direction: column !important;
-    align-self: stretch !important;
+#apes-v2-village-overlay .apes-vd-intel-controls .apes-vd-intel-type {
+  width: 320px !important;
+  max-width: 100% !important;
+  margin: 0 !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-intel-type,
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-intel-units,
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-intel-source {
-    flex: 0 0 auto !important;
+#apes-v2-village-overlay .apes-vd-intel-controls .apes-vd-intel-source {
+  margin: 0 !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-card {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    margin-bottom: 0 !important;
-}
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-body {
-    flex: 0 0 auto !important;
-}
-
-/* Middle column: split the available height evenly between the two development cards. */
 #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-development {
-    align-self: stretch !important;
-    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  grid-template-rows: auto !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
 }
-
 #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-dev-card {
-    height: 100% !important;
-    min-height: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-dev-svg {
-    flex: 1 1 auto !important;
-    min-height: 150px !important;
-    max-height: 190px !important;
+#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-development .apes-vd-dev-svg {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: 218px !important;
+  min-height: 0 !important;
+  max-height: none !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-dev-legend {
-    flex: 0 0 auto !important;
+#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-defense-donut-card {
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 14px !important;
 }
-
-/* Right column: stretch the comparison card and distribute rows through its full height. */
+#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-body {
+  grid-template-columns: 160px minmax(180px,280px) !important;
+  justify-content: center !important;
+}
+#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-legend {
+  margin: 0 !important;
+  max-width: none !important;
+}
+#apes-v2-village-overlay .apes-vd-production-development .apes-ao-resource-trend {
+  padding: 0 !important;
+  border: 0 !important;
+}
+#apes-v2-village-overlay .apes-vd-production-development .apes-ao-resource-trend svg {
+  height: clamp(170px,22vw,250px) !important;
+}
+#apes-v2-village-overlay .apes-vd-production-development .apes-ao-resource-legend {
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr)) !important;
+}
 #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-contribution {
-    align-self: stretch !important;
-    display: flex !important;
-    flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-contribution-title {
-    flex: 0 0 auto !important;
+#apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-contribution .apes-vd-contribution-list {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 8px 24px !important;
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-contribution-list {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    justify-content: space-evenly !important;
-    gap: 4px !important;
+@media (max-width: 760px) {
+  #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-development,
+  #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-contribution .apes-vd-contribution-list {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
 }
-
-#apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-contribution-row {
-    min-height: 30px !important;
-}
-
-/* Keep the balanced layout only while all three columns fit side by side. */
-@media (max-width: 1180px) {
-    #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-intel-left,
-    #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-development,
-    #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-contribution {
-        height: auto !important;
-        min-height: 0 !important;
-    }
-
-    #apes-v2-village-overlay .apes-vd-intel-grid-history > .apes-vd-development {
-        grid-template-rows: none !important;
-    }
-
-    #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-contribution-list {
-        justify-content: flex-start !important;
-        gap: 7px !important;
-    }
+@media (max-width: 520px) {
+  #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-body {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-legend {
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
 }

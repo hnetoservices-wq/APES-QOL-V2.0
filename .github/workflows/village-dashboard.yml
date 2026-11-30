@@ -1,0 +1,30 @@
+name: Village dashboard regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'js/modules/villageDashboard/**'
+      - 'css/modules/villageDashboard/**'
+      - 'tests/villageProductionDevelopment.cjs'
+      - 'tests/accountOverview*.cjs'
+      - 'tests/package*.json'
+      - '.github/workflows/village-dashboard.yml'
+  push:
+    branches:
+      - 'feat/village-production-development'
+
+jobs:
+  village-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci --prefix tests
+      - run: node tests/villageProductionDevelopment.cjs
+      - run: node tests/accountOverviewResourceLegend.cjs
+      - run: node tests/accountOverviewTroopScan.cjs
+      - run: node tests/accountOverviewFirstClick.cjs

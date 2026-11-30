@@ -19,7 +19,7 @@ assert.match(js, /<b>\$\{safe\(item\.label\)\}<\/b>\s*\n\s*<em>\$\{current>0\?'\
 // take part in axis scaling and show its sum in the tooltip and legend.
 const start=js.indexOf('  const RESOURCE_TYPES=[');
 const end=js.indexOf('  const TRIBES=',start);
-const graphStart=js.indexOf('  function resourceDevelopmentHtml(history) {');
+const graphStart=js.indexOf('  function resourceDevelopmentHtml(history, options = {}) {');
 const graphEnd=js.indexOf('  function resourceHtml(summary){',graphStart);
 assert.ok(start>=0 && end>start && graphStart>0 && graphEnd>graphStart);
 const makeGraph=new Function(
