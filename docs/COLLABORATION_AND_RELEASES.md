@@ -7,6 +7,10 @@
 - The maintainer (`@hnetoservices-wq`) owns the integration and release decisions.
 - CODEOWNERS requests review; it does **not** itself enforce approval. Enable branch rules in GitHub Settings.
 
+## Rules compliance
+
+The official project does not accept automated gameplay contributions. All new or changed game-facing tools also undergo the broader [game-rules review](GAME_RULES_REVIEW.md), which considers restrictions on scanning and third-party village information. Contributors and maintainers must not assert that a tool is certified or ban-proof.
+
 ## Integration branch transition
 
 At the time this policy was introduced, `main` was behind the current development line and `release/2.0.192` was the active integration target. Keep branch targets explicit in PRs until the maintainer consolidates the development line and decides whether to promote it to `main` or change the default branch. Do not force-push or silently merge the historical chain of PRs.

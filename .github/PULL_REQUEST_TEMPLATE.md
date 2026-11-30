@@ -18,6 +18,17 @@ Closes #
 - [ ] I did not add tracking, remote calls or manifest permissions without explicitly explaining them.
 - [ ] I checked the relevant APES styling and manifest load order.
 
+## Game rules review (required for relevant changes)
+
+- [ ] I read [the APES game-rules review policy](../docs/GAME_RULES_REVIEW.md) and current Travian Kingdoms rules.
+- [ ] This PR does not introduce gameplay automation, unattended actions, macros, or auto-clickers.
+- [ ] I disclosed any scanning, polling, data collection, scripted navigation, or third-party village information.
+- [ ] I have not claimed that this feature is automatically permitted or ban-proof.
+
+**Trigger, user interaction and any generated game commands/requests:**
+
+**Information read or collected; any permission/compliance concerns:**
+
 ## Validation
 
 - [ ] `npm ci --prefix tests --ignore-scripts`
