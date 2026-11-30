@@ -8,6 +8,8 @@ The original v1 extension remains in its own repository. This repository contain
 
 APES QoL welcomes bug fixes and feature proposals through GitHub Issues and Pull Requests. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [collaboration and release policy](docs/COLLABORATION_AND_RELEASES.md). Community contributions require maintainer review; no PR automatically becomes an official release.
 
+> **Unofficial extension and game-rule caution:** APES QoL is not affiliated with or approved by Travian Games. Automation is not accepted in official contributions. Travian Kingdoms rules also restrict some third-party scanning and village-information functionality; using an extension may carry account risk. See [Game rules and contribution review](docs/GAME_RULES_REVIEW.md). Do not assume a feature is permitted simply because it is read-only or manually initiated.
+
 ## Current phase
 
 **2.0.0-beta.1 — Public Beta**

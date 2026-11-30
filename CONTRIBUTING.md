@@ -27,6 +27,10 @@ npm test --prefix tests
 
 The `tests/` package installs test dependencies. The extension itself is loaded as a Chrome Manifest V3 unpacked extension and has no required build step.
 
+## Travian Kingdoms rules: mandatory review
+
+**No gameplay automation is accepted into official APES QoL.** See [Game rules and contribution review](docs/GAME_RULES_REVIEW.md) before proposing a tool. Prohibition extends to auto-clickers, scheduled actions and automated gameplay, but the official rules also raise concerns for third-party data scanning and village-information features. Manually triggered or read-only tools must still be reviewed; neither the maintainer nor GitHub CI can guarantee compliance or immunity from bans.
+
 ## Project layout and design conventions
 
 - `js/features/`: user-facing feature entry points
