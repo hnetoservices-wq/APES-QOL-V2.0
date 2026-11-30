@@ -6,9 +6,9 @@ The original v1 extension remains in its own repository. This repository contain
 
 ## Current phase
 
-**2.0.0-beta.1 — Public Beta**
+**2.0.193 — Public Beta**
 
-APES QoL 2.0 is now feature-frozen for the first public beta. The core feature set, scoped storage, responsive toolbar, Command Palette, Account Operations Center, backup/storage tools and migrated gameplay features are in place.
+APES QoL 2.0 is in public beta. The core feature set, scoped storage, responsive toolbar, Command Palette, Account Operations Center, backup/storage tools and migrated gameplay features are in place.
 
 Beta development should prioritize bug fixes, gameplay edge cases, storage safety, parser/navigation regressions and UI compatibility. Large new features should wait until after the beta stabilizes.
 
@@ -21,7 +21,7 @@ The manifest is the source of truth for the exact installed build and beta numbe
 - Pay particular attention to multi-page scanners, village switching, server/account switching, backup/restore and features that interact with Travian navigation.
 - A beta build may contain regressions that are not present in the stable v1 extension.
 
-See [Beta 1 release notes](docs/BETA_1_RELEASE_NOTES.md) for the public-beta scope and [release hardening checklist](docs/RELEASE_HARDENING_CHECKLIST.md) for the smoke-test matrix.
+See [2.0.193 release notes](docs/RELEASE_2.0.193.md) for the latest changes, [Beta 1 release notes](docs/BETA_1_RELEASE_NOTES.md) for the original public-beta scope, and the [release hardening checklist](docs/RELEASE_HARDENING_CHECKLIST.md) for the smoke-test matrix.
 
 ## v2 architecture goals
 

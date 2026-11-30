@@ -88,7 +88,7 @@ renderCurrentCell();
   const report = api.getScan();
   assert.equal(report.results.length,3);
   assert.equal(report.complete,true);
-  assert.deepEqual(report.results.map(item => item.status),['attacked','clear','attacked']);
+  assert.deepEqual(Array.from(report.results, item => item.status),['attacked','clear','attacked']);
   assert.equal(report.results[0].total,2);
   assert.equal(report.results[0].arrivalAt,early*1000);
   assert.equal(report.results[2].arrivalAt,later*1000);

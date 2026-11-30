@@ -1,0 +1,35 @@
+Manage your villages. Plan your growth. Keep your intelligence together.
+
+APES QoL 2.0 adds dashboards, planning tools and saved intelligence directly to Travian Kingdoms. Follow your account's development, compare villages and organize the information you use every day.
+
+SEE HOW YOUR ACCOUNT IS DEVELOPING
+• Account Overview: review troop totals, training queues, celebrations, storage forecasts and resource production. Export your overview to an Excel workbook, including individual unit totals.
+• Village Dashboard: follow army and power development, army composition, village production history and each village's contribution to your account's troops.
+• Watchlists: organize players into tabs and compare population and village totals across their latest five scans, with clear colors for growth, stability and losses.
+
+PLAN YOUR NEXT MOVE
+• CP Manager: plan Culture Points, Town Halls, celebrations, Artworks and future villages. Keep your celebration plan saved for the account and server.
+• Resource Upgrade Planner: compare upgrades and follow village development roadmaps.
+• 24h Training Planner: see troop output, resource requirements and average resource costs per hour in Barracks, Stables, Great Barracks and Great Stables.
+• NPC and Distance & Arrival calculators: work out resource distributions, travel times and arrival times.
+• Village Layout Designer: create a preferred visual building layout and use it across your own and sitter villages.
+• Roadmaps and Checklists: use built-in guides or create tasks around your own goals.
+
+KEEP USEFUL INTELLIGENCE CLOSE
+• Kingdom Management: save ranking snapshots, compare kingdom development and organize kingdoms with tags.
+• Secret Society Scanner: track members and compare saved scans.
+• Report Archive: keep important reports in searchable folders and open a player's saved reports from your Watchlist.
+• Rally Point, Oasis and Auction House scanners: bring movements, map information and matching auction listings into organized views.
+
+MAKE DAILY PLAY EASIER
+• Move around with keyboard shortcuts, toolbar tools and a command palette.
+• Set reminders and construction alerts, and see estimated times until storage fills or empties.
+• Organize in-game conversations with folders and filters, and open shared web links directly.
+• Choose interface themes, tribe building artwork and night appearance.
+
+KEEP A BACKUP
+Saved APES tool data stays in your browser. Automatic backups keep seven daily copies per game world you visit, with a recovery copy before restoring. Optional daily JSON downloads and manual export/import let you keep a separate copy or move your data to another device.
+
+Enable the features that suit your account and play style. Scans, reminders and alerts work while the game page is open. Browser backups are removed if the extension is uninstalled, so keep an exported copy for longer-term storage.
+
+APES QoL 2.0 is an independent community project in public beta. It is not affiliated with or endorsed by Travian Games.

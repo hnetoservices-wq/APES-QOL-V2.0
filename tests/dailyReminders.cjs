@@ -125,7 +125,7 @@ function setup({ store = new Map(), server = 'trickandtreat.kingdoms.com', playe
   eq(box().querySelector('.qol-rem-main').title, 'Add a reminder');
   eq(box().querySelector('.qol-rem-label').textContent, 'Add a reminder');
   ok(box().querySelector('.qol-rem-main > svg'), 'The compact bell icon is preserved');
-  eq(e.actions.get('reminders.open').group, 'Expert Features');
+  eq(e.actions.get('reminders.open').group, 'Basic Features');
   await e.click('[data-rem-open]'); ok(panel());
   await e.click('[data-rem-new]');
   const literal = '<img src=x onerror=alert(1)> Scan Kingdoms!';
@@ -287,10 +287,10 @@ function setup({ store = new Map(), server = 'trickandtreat.kingdoms.com', playe
   const colorState = () => [colorBox().classList.contains('qol-rem-due'), colorBox().classList.contains('qol-rem-soon'), colorBox().querySelector('.qol-rem-main').classList.contains('qol-rem-wiggle')];
   const mainColor = () => colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-main'));
   eq(colorState(), [false, false, false]);
-  eq(colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-label')).textAlign, 'center');
-  eq(colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-label')).paddingLeft, '18px');
-  eq(colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-label')).paddingRight, '18px');
-  eq(colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-main > svg')).position, 'absolute');
+  eq(colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-label')).clipPath, 'inset(50%)');
+  eq(mainColor().justifyContent, 'center');
+  eq(mainColor().paddingLeft, '0px');
+  eq(colors.w.getComputedStyle(colorBox().querySelector('.qol-rem-main > svg')).position, 'static');
   colors.tick(stamp('2026-10-11', '21:00')); eq(colorState(), [false, true, false]); eq(mainColor().color, 'rgb(73, 53, 11)'); ok(mainColor().backgroundImage.includes('rgb(255, 228, 154)'));
   eq(colorBox().querySelector('.qol-rem-label').textContent, '1 reminder soon');
   eq(colorBox().querySelector('.qol-rem-main').title, '1 reminder soon');
@@ -311,8 +311,8 @@ function setup({ store = new Map(), server = 'trickandtreat.kingdoms.com', playe
   ok(content); ok(content.js.indexOf('js/modules/dailyReminders/schedule.js') < content.js.indexOf('js/features/dailyReminders.js'));
   ok(content.css.includes('css/features/dailyReminders.css')); eq(manifest.permissions, ['storage', 'unlimitedStorage', 'downloads']);
   const settingsSource = fs.readFileSync(path.join(root, 'js/ui/menu.js'), 'utf8');
-  ok(settingsSource.slice(settingsSource.indexOf('const ADVANCED_FEATURES'), settingsSource.indexOf('const KINGDOM_MANAGEMENT_FEATURES')).includes("key: 'dailyReminders'"));
-  ok(!settingsSource.slice(settingsSource.indexOf('const BASIC_FEATURES'), settingsSource.indexOf('const ADVANCED_FEATURES')).includes("key: 'dailyReminders'"));
+  ok(settingsSource.slice(settingsSource.indexOf('const BASIC_FEATURES'), settingsSource.indexOf('const ADVANCED_FEATURES')).includes("key: 'dailyReminders'"));
+  ok(!settingsSource.slice(settingsSource.indexOf('const ADVANCED_FEATURES'), settingsSource.indexOf('const KINGDOM_MANAGEMENT_FEATURES')).includes("key: 'dailyReminders'"));
   ok(css.includes('prefers-reduced-motion: reduce'));
   ok(css.includes('animation: qol-reminder-wiggle 2.5s infinite !important'));
   for (const frame of ['3% { transform: rotate(-4deg)', '6% { transform: rotate(4deg)', '9% { transform: rotate(-4deg)', '12% { transform: rotate(4deg)', '15% { transform: rotate(0deg)']) ok(css.includes(frame));
