@@ -203,7 +203,7 @@ const apesHtml_accountOverview = window.APES?.i18n?.html || ((s, ...v) => String
     return apesHtml_accountOverview`<div class="apes-ao-resource-trend">${heading}
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Historical wood, clay, iron, crop and total production per hour${village ? ` for ${safe(options.villageName)}` : ''}">${grid}${lines}${labels}</svg>
       <div class="apes-ao-resource-legend">${legend}</div>
-      <small class="apes-ao-chart-foot">${village ? 'Saved village readings · Use Scan Now to update the trend. Crop includes troop upkeep.' : 'Each point represents one complete Scan Now pass.'}${records.length===1?' Scan again to build a trend.':''}</small>
+      ${village ? '' : apesHtml_accountOverview`<small class="apes-ao-chart-foot">Each point represents one complete Scan Now pass.${records.length===1?' Scan again to build a trend.':''}</small>`}
       ${note?apesHtml_accountOverview`<small class="apes-ao-caveat">${safe(note)}</small>`:''}</div>`;
   }
 

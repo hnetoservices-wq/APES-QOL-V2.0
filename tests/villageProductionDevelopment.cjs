@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const resources = ['wood', 'clay', 'iron', 'crop'];
 const ids = Array.from({ length: 10 }, (_, index) => 11 + index);
-const troopCounts = [[100, 12, 10, 2, 5, 3, 4, 1, 0, 0], [300, 0, 0, 0, 0, 1, 0, 0, 0, 0]];
+const troopCounts = [[100, 12, 10, 2, 5, 3, 4, 1, 1, 1], [300, 0, 0, 0, 0, 1, 0, 0, 0, 0]];
 const villages = [101, 102].map((id, index) => ({
   villageId: String(id), name: index === 0 ? '01. Caesar' : '02. Maurice', playerId: 42, tribeId: 2, population: 1000,
   stationaryTroops: [{ playerId: 42, units: troopCounts[index] }]
@@ -140,17 +140,22 @@ const villages = [101, 102].map((id, index) => ({
   const summary = grid.querySelector('.apes-vd-intel-summary');
   assert.deepEqual([...summary.children].map(node => node.className), ['apes-vd-defense-donut-card', 'apes-vd-dev-card apes-vd-production-development', 'apes-vd-contribution']);
   assert.equal(w.getComputedStyle(summary).gridTemplateColumns, '300px minmax(0,1fr) 260px', 'Compact side cards flank the wider production graph');
+  const heights = [...summary.children].map(card => w.getComputedStyle(card).height);
+  assert.equal(new Set(heights).size, 1, 'Summary cards use matching heights');
+  assert.ok(heights[0] && heights[0] !== 'auto', 'Summary height is fixed');
+  assert.equal(w.getComputedStyle(summary.querySelector('.apes-vd-contribution-list')).overflowY, 'auto', 'Unit contribution can scroll inside its card');
   assert.equal(w.getComputedStyle(grid.querySelector('.apes-vd-development')).gridTemplateColumns, 'repeat(2,minmax(0,1fr))');
   assert.match(detail.querySelector('.apes-vd-defense-donut-title').textContent, /Army Composition/);
   const chart = detail.querySelector('.apes-vd-production-development');
   assert.equal(chart.querySelectorAll('polyline').length, 5, 'Village chart has four resources plus Total');
+  assert.equal(chart.querySelector('.apes-ao-chart-foot'), null, 'Village production footnote is removed');
   assert.match(chart.textContent, /01\. Caesar/);
   assert.doesNotMatch(chart.textContent, /Account totals|999,999|02\. Maurice/);
   assert.doesNotMatch(chart.textContent, /777,777/);
   assert.match(chart.querySelector('svg').textContent, /Wood: 10\/h/, 'Village graph includes the recovered historical breakdown');
   assert.match(chart.textContent, /-450\/h/);
   assert.match(chart.querySelector('svg').textContent, /Total: 300\/h/, 'Village total sums its own resources, including negative crop');
-  assert.equal(detail.querySelectorAll('.apes-vd-contribution-row').length, 8, 'Contribution shows only units this village has');
+  assert.equal(detail.querySelectorAll('.apes-vd-contribution-row').length, 10, 'Contribution can display all ten trained unit types');
   assert.match(detail.querySelector('.apes-vd-contribution-row').title, /100 of 400 account-wide/);
   // Role changes still filter military charts, with composition retained below.
   const role = detail.querySelector('.apes-vd-role-select'); role.value = 'Defense';
@@ -160,6 +165,30 @@ const villages = [101, 102].map((id, index) => ({
   assert.match(detail.querySelectorAll('.apes-vd-development .apes-vd-dev-card')[1].textContent, /Anti Infantry/);
   assert.match(emptyChart(), /No production history for this village/);
   assert.doesNotMatch(emptyChart(), /NaN|Account totals/);
+  const accountChart = w.APES_ACCOUNT_OVERVIEW.resourceDevelopmentHtml([{ timestamp: now, complete: true, captured: 1, villages: 1, totals: legacy }]);
+  assert.match(accountChart, /Each point represents one complete Scan Now pass/, 'Account Overview retains its own chart footnote');
+  async function showTroops(counts) {
+    const table = w.document.querySelector('.ownTroops table');
+    const cells = table.querySelector('tbody tr').querySelectorAll('td');
+    const totals = table.querySelectorAll('tfoot td');
+    counts.forEach((count, index) => {
+      cells[index + 1].textContent = String(count);
+      totals[index + 1].textContent = String(count + troopCounts[1][index]);
+    });
+    assert.equal(await w.APES.villageDashboardIntel.refreshTroops(), true);
+    return w.document.querySelector('.apes-vd-expanded-intel[data-village-id="101"]');
+  }
+  detail = await showTroops([1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.equal(detail.querySelectorAll('.apes-vd-contribution-row').length, 1);
+  assert.equal(detail.querySelector('.apes-vd-intel-summary').children.length, 3, 'One troop keeps both side cards');
+  detail = await showTroops(Array(10).fill(0));
+  const productionOnly = detail.querySelector('.apes-vd-intel-summary');
+  assert.ok(productionOnly.classList.contains('apes-vd-production-only'));
+  assert.equal(productionOnly.children.length, 1, 'Zero trained troops leaves just village production');
+  assert.equal(productionOnly.querySelector('.apes-vd-contribution,.apes-vd-defense-donut-card'), null);
+  assert.equal(w.getComputedStyle(productionOnly).gridTemplateColumns, 'minmax(0,1fr)', 'Production uses the full available width');
+  assert.equal(detail.querySelectorAll('.apes-vd-development > .apes-vd-dev-card').length, 2, 'Military development cards are retained');
+  detail = await showTroops(troopCounts[0]);
   if (process.env.APES_VILLAGE_PREVIEW) {
     // Fixture data for visual QA; assertions above use the real capture path.
     const store = JSON.parse(w.localStorage.getItem(key('42')));
@@ -182,6 +211,10 @@ const villages = [101, 102].map((id, index) => ({
     style.textContent = 'body{margin:0;background:#313a28}body>:not(#apes-v2-village-overlay){display:none!important}#apes-v2-village-overlay{position:static!important;display:block!important;padding:16px!important;font-family:Arial,sans-serif!important}.apes-v2-village-dashboard{width:100%!important;max-height:none!important}.apes-vd-body{overflow:visible!important;max-height:none!important}.apes-vd-row{display:none!important}';
     w.document.head.appendChild(style);
     fs.writeFileSync(process.env.APES_VILLAGE_PREVIEW, '<!doctype html>' + w.document.documentElement.outerHTML);
+    await showTroops([1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    fs.writeFileSync(process.env.APES_VILLAGE_PREVIEW.replace(/\.html$/, '-single.html'), '<!doctype html>' + w.document.documentElement.outerHTML);
+    await showTroops(Array(10).fill(0));
+    fs.writeFileSync(process.env.APES_VILLAGE_PREVIEW.replace(/\.html$/, '-empty.html'), '<!doctype html>' + w.document.documentElement.outerHTML);
   }
   dom.window.close();
   console.log('Village production: scoped persistent history, legacy seed, signed crop, partial/failed reads, layout order, five-series graph, role selection and contribution passed.');

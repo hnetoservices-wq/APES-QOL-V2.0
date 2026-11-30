@@ -595,6 +595,7 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
     const latest = scans[scans.length - 1];
     const army = armySeries(village, scans);
     const powerLines = powerSeries(village, scans, role);
+    const hasTroops = current.counts.some(count => Number(count) > 0);
 
     const roleOptions = [
       ['auto', `Auto · ${detectedRole}`],
@@ -626,13 +627,13 @@ const apesHtml_expandedVillageIntel = window.APES?.i18n?.html || ((s, ...v) => S
           ${developmentCard('Army Development', 'Each troop type keeps the same color across scans.', scans, army)}
           ${developmentCard('Power Development', role === 'Offense' ? 'Offensive power' : role === 'Defense' ? 'Anti Infantry + Anti Cavalry defensive power' : 'Support villages track composition rather than combat power.', scans, powerLines, role === 'Support' ? 'Support villages do not use the combat-power graph.' : '')}
         </section>
-        <div class="apes-vd-intel-summary">
-          ${donutHtml(village, current.counts, role)}
+        <div class="apes-vd-intel-summary${hasTroops ? '' : ' apes-vd-production-only'}">
+          ${hasTroops ? donutHtml(village, current.counts, role) : ''}
           ${productionDevelopmentHtml(village)}
-          <aside class="apes-vd-contribution">
+          ${hasTroops ? apesHtml_expandedVillageIntel`<aside class="apes-vd-contribution">
             <div class="apes-vd-contribution-title"><strong>Account Contribution</strong><span>This village's share of each troop type</span></div>
             <div class="apes-vd-contribution-list">${contributionHtml(village, current.counts)}</div>
-          </aside>
+          </aside>` : ''}
         </div>
       </div>`;
   }

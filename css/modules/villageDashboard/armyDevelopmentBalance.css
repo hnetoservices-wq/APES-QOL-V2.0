@@ -43,9 +43,10 @@
   max-height: none !important;
 }
 #apes-v2-village-overlay .apes-vd-intel-summary {
+  --apes-vd-summary-height: 250px;
   display: grid !important;
   grid-template-columns: 300px minmax(0,1fr) 260px !important;
-  align-items: start !important;
+  align-items: stretch !important;
   gap: 12px !important;
   min-width: 0 !important;
 }
@@ -54,7 +55,7 @@
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
-  min-height: 230px !important;
+  min-height: 0 !important;
   padding: 10px !important;
 }
 #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-body {
@@ -67,10 +68,13 @@
   max-width: none !important;
 }
 #apes-v2-village-overlay .apes-vd-production-development .apes-ao-resource-trend {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
   padding: 0 !important;
   border: 0 !important;
 }
 #apes-v2-village-overlay .apes-vd-production-development .apes-ao-resource-trend svg {
+  flex: 1 1 0 !important;
   height: 155px !important;
   min-height: 0 !important;
 }
@@ -78,17 +82,37 @@
   grid-template-columns: repeat(auto-fit,minmax(110px,1fr)) !important;
 }
 #apes-v2-village-overlay .apes-vd-intel-summary > .apes-vd-contribution {
-  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
   min-height: 0 !important;
   grid-column: auto !important;
 }
+#apes-v2-village-overlay .apes-vd-intel-summary .apes-vd-contribution-title {
+  flex: 0 0 auto !important;
+}
 #apes-v2-village-overlay .apes-vd-intel-summary > .apes-vd-contribution .apes-vd-contribution-list {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-content: start !important;
+  scrollbar-width: thin !important;
   display: grid !important;
   grid-template-columns: minmax(0,1fr) !important;
   gap: 3px !important;
 }
 #apes-v2-village-overlay .apes-vd-intel-summary .apes-vd-contribution-row {
   min-height: 23px !important;
+}
+#apes-v2-village-overlay .apes-vd-intel-summary > :is(.apes-vd-defense-donut-card,.apes-vd-production-development,.apes-vd-contribution) {
+  height: var(--apes-vd-summary-height) !important;
+  max-height: var(--apes-vd-summary-height) !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#apes-v2-village-overlay .apes-vd-intel-summary.apes-vd-production-only {
+  grid-template-columns: minmax(0,1fr) !important;
 }
 @media (max-width: 1100px) {
   #apes-v2-village-overlay .apes-vd-intel-summary {
@@ -109,6 +133,10 @@
   }
 }
 @media (max-width: 360px) {
+  #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut {
+    width: 128px !important;
+    height: 128px !important;
+  }
   #apes-v2-village-overlay .apes-vd-intel-grid-history .apes-vd-defense-donut-body {
     grid-template-columns: minmax(0,1fr) !important;
   }
