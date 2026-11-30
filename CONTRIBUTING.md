@@ -13,7 +13,7 @@ Thank you for helping improve APES QoL, the community-built quality-of-life exte
 ## Fork → branch → Pull Request
 
 1. Fork the repository on GitHub and clone your fork.
-2. Select the branch identified as the current integration target in the repository's open PRs or maintainer announcements. During the current branch transition, this is `release/2.0.192`; `main` may not yet contain the newest features.
+2. Select the branch identified as the current integration target in the repository's open PRs or maintainer announcements. During the current branch transition, this is `release/2.0.193`; `main` may not yet contain the newest features.
 3. Create a topic branch, such as `fix/smithy-calculator` or `feature/new-scanner`.
 4. Change only the files needed for your contribution, and add or update relevant tests.
 5. Run the checks below, then submit a Pull Request **to the integration branch** using the template.

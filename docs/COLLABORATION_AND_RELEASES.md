@@ -13,7 +13,7 @@ The official project does not accept automated gameplay contributions. All new o
 
 ## Integration branch transition
 
-At the time this policy was introduced, `main` was behind the current development line and `release/2.0.192` was the active integration target. Keep branch targets explicit in PRs until the maintainer consolidates the development line and decides whether to promote it to `main` or change the default branch. Do not force-push or silently merge the historical chain of PRs.
+At the time this policy was introduced, `main` was behind the current development line and `release/2.0.193` was the active integration target. Keep branch targets explicit in PRs until the maintainer consolidates the development line and decides whether to promote it to `main` or change the default branch. Do not force-push or silently merge the historical chain of PRs.
 
 ## Recommended GitHub branch rules
 

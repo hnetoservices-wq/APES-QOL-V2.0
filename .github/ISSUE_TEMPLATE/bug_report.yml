@@ -16,7 +16,7 @@ body:
     id: version
     attributes:
       label: APES version or Git branch
-      placeholder: e.g. 2.0.192 / release/2.0.192
+      placeholder: e.g. 2.0.193 / release/2.0.193
     validations:
       required: true
   - type: input
