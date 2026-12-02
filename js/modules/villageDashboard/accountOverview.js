@@ -406,7 +406,7 @@ const apesHtml_accountOverview = window.APES?.i18n?.html || ((s, ...v) => String
     return {active,idle};
   }
   function graph(title,subtitle,records,lines,empty){
-    const last=records.at(-1),header=apesHtml_accountOverview`<div class="apes-ao-chart-head"><div><strong>${safe(title)}</strong><small>${safe(subtitle)}</small></div>${last?`<b>${safe(compact(lines[0].values.at(-1)))}</b>`:''}</div>`;
+    const last=records.at(-1),header=apesHtml_accountOverview`<div class="apes-ao-chart-head"><div><strong>${safe(title)}</strong><small>${safe(subtitle)}</small></div>${last?`<b>${safe(compact(Math.max(...lines.map(line=>line.values.at(-1)))))}</b>`:''}</div>`;
     if(!records.length)return apesHtml_accountOverview`<section class="apes-ao-chart">${header}<div class="apes-ao-empty">${safe(empty)}</div></section>`;
     const W=400,H=190,L=46,R=10,T=12,B=30,PW=W-L-R,PH=H-T-B;
     const value=Math.max(1,...lines.flatMap(l=>l.values)),base=Math.pow(10,Math.floor(Math.log10(value))),ratio=value/base,max=base*(ratio<=1?1:ratio<=2?2:ratio<=5?5:10);
