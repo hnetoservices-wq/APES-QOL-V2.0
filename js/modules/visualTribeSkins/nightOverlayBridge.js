@@ -3,11 +3,10 @@
   // MAIN world: the map paints a blue tint inside its canvas, beyond CSS filters.
   // These method names are verified against the supplied 0.121.7 game client.
   const FLAG = '__APES_QOL_NIGHT_OVERLAY_BRIDGE__';
-  const CLASS = 'qol-daylight-enabled';
   if (window[FLAG]) return;
   window[FLAG] = true;
   let hooked = null, timer = null;
-  const forcedIntensity = () => document.documentElement?.classList.contains('qol-night-enabled') ? 1 : document.documentElement?.classList.contains(CLASS) ? 0 : null;
+  const forcedIntensity = () => document.documentElement?.classList.contains('qol-night-enabled') ? 1 : null;
   const active = () => forcedIntensity() !== null;
   function currentMap() {
     const angular = window.angular;
