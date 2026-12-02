@@ -15,7 +15,8 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
   const ARTWORK = Object.freeze({
     server: { name: 'Server default', mark: '↺' },
     standard: { name: 'Standard', mark: '☀' },
-    halloween: { name: 'Halloween', mark: '🎃' }
+    halloween: { name: 'Halloween', mark: '🎃' },
+    winter: { name: 'Winter', mark: '❄' }
   });
   const SKINS = Object.freeze({
     roman: {
@@ -72,8 +73,14 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
     return false;
   }
   function applyNightOverlay() {
-    document.documentElement.classList.toggle(DAYLIGHT_CLASS, enabled() && !sessionNight);
+    // Off follows the game. Remove the old forced-day class on upgrades too.
+    document.documentElement.classList.remove(DAYLIGHT_CLASS);
     document.documentElement.classList.toggle(NIGHT_CLASS, enabled() && sessionNight);
+  }
+  function effectiveArtwork() {
+    if (sessionArtwork !== 'server') return sessionArtwork;
+    if (document.body?.classList?.contains('winter') || document.querySelector?.('img.buildingThemeOverlay[src*="/themes/winter/"]:not([data-qol-season-owned])')) return 'winter';
+    return document.body?.classList?.contains('halloweenTheme') || document.querySelector?.('img.location[ng-src*="/halloween/"]') ? 'halloween' : 'standard';
   }
   function saveNight(value) {
     if (typeof value !== 'boolean') return;
@@ -277,9 +284,7 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
       control.classList.toggle('qol-active', active);
       control.setAttribute('aria-pressed', String(active));
     });
-    const displayedArtwork = sessionArtwork === 'server'
-      ? (document.body?.classList?.contains('halloweenTheme') || document.querySelector?.('img.location[ng-src*="/halloween/"]') ? 'halloween' : 'standard')
-      : sessionArtwork;
+    const displayedArtwork = effectiveArtwork();
     panel.querySelectorAll('[data-artwork]').forEach(control => {
       const active = control.dataset.artwork === displayedArtwork;
       control.classList.toggle('qol-active', active);
@@ -293,19 +298,13 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
     const current = panel.querySelector('.qol-tribe-skins-current');
     if (!current) return;
     const tribe = selected ? SKINS[selected].name : 'Your tribe';
-    current.textContent = tribe + ' · ' + ARTWORK[displayedArtwork].name + ' artwork. Buildings without a Halloween variant use regular artwork.';
+    current.textContent = tribe + ' · ' + ARTWORK[displayedArtwork].name + ' artwork. Missing seasonal details use regular artwork.';
   }
   function injectStyles() {
     if (document.getElementById('qol-tribe-skins-styles')) return;
     const style = document.createElement('style');
     style.id = 'qol-tribe-skins-styles';
     style.textContent = `
-            html.${DAYLIGHT_CLASS} .ingameContentContainer .nightModeDarkness,
-            html.${DAYLIGHT_CLASS} .ingameContentContainer .nightModeBuildingLights,
-            html.${DAYLIGHT_CLASS} .ingameContentContainer #map .mapRobberCampNight{display:none!important}
-            html.${DAYLIGHT_CLASS} .ingameContentContainer .nightModeContrast,
-            html.${DAYLIGHT_CLASS} .ingameContentContainer .nightModeContrastExclude,
-            html.${DAYLIGHT_CLASS} .ingameContentContainer .nightModeBrightness{filter:none!important}
             html.${NIGHT_CLASS} .ingameContentContainer .nightModeDarkness{display:block!important;opacity:.55!important}
 
             html.${NIGHT_CLASS} .ingameContentContainer .nightModeBuildingLights{display:block!important;opacity:1!important}
@@ -337,7 +336,7 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
             #${PANEL_ID} .qol-tribe-skins-copy{margin:0!important;color:#5f513f!important}
             #${PANEL_ID} .qol-tribe-skins-choice-label{margin:1px 0 -5px!important;color:#5f513f!important;font-size:10px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.4px!important}
             #${PANEL_ID} .qol-tribe-skins-choices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
-            #${PANEL_ID} .qol-tribe-skins-artworks{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+            #${PANEL_ID} .qol-tribe-skins-artworks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
             #${PANEL_ID} .qol-tribe-skins-choice{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:0!important;min-height:82px!important;padding:9px 5px!important;border:1px solid #9c8668!important;border-radius:4px!important;background:linear-gradient(to bottom,#fff,#f0e7da)!important;color:var(--qol-text-accent)!important;cursor:pointer!important;user-select:none!important;font-size:10px!important;font-weight:700!important;text-align:center!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important}
             #${PANEL_ID} .qol-tribe-skins-choice:hover{border-color:#6e5435!important;background:#fff6e5!important;transform:translateY(-1px)!important}
             #${PANEL_ID} .qol-tribe-skins-choice:focus-visible{outline:2px solid #b9872d!important;outline-offset:2px!important}
@@ -404,12 +403,12 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
                         ${Object.entries(ARTWORK).filter(([key]) => key !== 'server').map(([key, artwork]) => apesHtml_visualTribeSkins`
                             <div class="qol-tribe-skins-choice" data-artwork="${key}" role="button" tabindex="0" aria-pressed="false">
                                 <span class="qol-tribe-skins-mark">${artwork.mark}</span>
-                                <span>${artwork.name}</span>
+                                <span data-apes-i18n="${artwork.name}">${artwork.name}</span>
                             </div>
                         `).join('')}
                     </div>
                     <div class="qol-tribe-skins-night" data-night-appearance role="switch" tabindex="0" aria-checked="false" aria-label="Night mode">
-                        <strong>Night mode</strong>
+                        <span><strong>Night mode</strong><small>Off follows the game's day/night cycle.</small></span>
                         <span class="qol-night-toggle"><span data-night-status>Off</span><span class="qol-night-track" aria-hidden="true"><span class="qol-night-thumb"></span></span></span>
                     </div>
                     <p class="qol-tribe-skins-current"></p>
@@ -481,15 +480,17 @@ const apesHtml_visualTribeSkins = window.APES?.i18n?.html || ((s, ...v) => Strin
     get: getSelection,
     set: saveSelection,
     getArtwork: () => sessionArtwork,
+    getEffectiveArtwork: effectiveArtwork,
     setArtwork: saveArtwork,
     getNightAppearance: () => sessionNight,
     setNightAppearance: saveNight,
-    getNightOverlayRemoved: () => !sessionNight,
-    setNightOverlayRemoved: value => { if (typeof value === 'boolean') saveNight(!value); },
+    getNightOverlayRemoved: () => false,
+    setNightOverlayRemoved: value => { if (typeof value === 'boolean') saveNight(false); },
     apply: applySelectedSkin,
     restore: restoreOriginalSkins
   });
   const begin = () => {
+    applyNightOverlay();
     start();
     console.info('[APES Visual Tribe Skin] Ready. No village scan required.');
   };

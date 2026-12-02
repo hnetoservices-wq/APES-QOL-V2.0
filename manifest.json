@@ -114,6 +114,7 @@
         "js/features/expansionReadinessPlanner.js",
         "js/features/resourceCapacityTimer.js",
         "js/features/visualTribeSkins.js",
+        "js/modules/visualTribeSkins/seasonalArtwork.js",
         "js/features/marketplaceLayout.js",
         "js/modules/visualTribeSkins/nightScenes.js",
         "js/features/secretSocietyScanner.js",

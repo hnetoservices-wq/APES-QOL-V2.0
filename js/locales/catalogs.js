@@ -1083,7 +1083,10 @@
     "Actions": "Ações",
     "Add Future Village": "Adicionar aldeia futura",
     "Start": "Início",
-    "Toggle all eligible 24/7 celebrations": "Selecionar ou desselecionar todas as celebrações 24/7 disponíveis"
+    "Toggle all eligible 24/7 celebrations": "Selecionar ou desselecionar todas as celebrações 24/7 disponíveis",
+    "Winter": "Inverno",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Desativado, segue o ciclo de dia e noite do jogo."
   },
   "es-ES": {
     "Language": "Idioma",
@@ -2167,7 +2170,10 @@
     "Actions": "Acciones",
     "Add Future Village": "Añadir aldea futura",
     "Start": "Inicio",
-    "Toggle all eligible 24/7 celebrations": "Marcar o desmarcar todas las celebraciones 24/7 disponibles"
+    "Toggle all eligible 24/7 celebrations": "Marcar o desmarcar todas las celebraciones 24/7 disponibles",
+    "Winter": "Invierno",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Desactivado, sigue el ciclo de día y noche del juego."
   },
   "fr": {
     "Language": "Langue",
@@ -3251,7 +3257,10 @@
     "Actions": "Actions",
     "Add Future Village": "Ajouter un village futur",
     "Start": "Début",
-    "Toggle all eligible 24/7 celebrations": "Activer ou désactiver toutes les fêtes 24 h/24 éligibles"
+    "Toggle all eligible 24/7 celebrations": "Activer ou désactiver toutes les fêtes 24 h/24 éligibles",
+    "Winter": "Hiver",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Désactivé, suit le cycle jour/nuit du jeu."
   },
   "ru": {
     "Language": "Язык",
@@ -4335,7 +4344,10 @@
     "Actions": "Действия",
     "Add Future Village": "Добавить будущую деревню",
     "Start": "Начало",
-    "Toggle all eligible 24/7 celebrations": "Включить или выключить все доступные празднования 24/7"
+    "Toggle all eligible 24/7 celebrations": "Включить или выключить все доступные празднования 24/7",
+    "Winter": "Зима",
+    "Halloween": "Хэллоуин",
+    "Off follows the game's day/night cycle.": "В выключенном состоянии следует смене дня и ночи в игре."
   },
   "cs": {
     "Language": "Jazyk",
@@ -5419,7 +5431,10 @@
     "Actions": "Akce",
     "Add Future Village": "Přidat budoucí vesnici",
     "Start": "Začátek",
-    "Toggle all eligible 24/7 celebrations": "Zapnout nebo vypnout všechny dostupné slavnosti 24/7"
+    "Toggle all eligible 24/7 celebrations": "Zapnout nebo vypnout všechny dostupné slavnosti 24/7",
+    "Winter": "Zima",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Při vypnutí se řídí střídáním dne a noci ve hře."
   },
   "de": {
     "Language": "Sprache",
@@ -6503,7 +6518,10 @@
     "Actions": "Aktionen",
     "Add Future Village": "Zukünftiges Dorf hinzufügen",
     "Start": "Beginn",
-    "Toggle all eligible 24/7 celebrations": "Alle verfügbaren 24/7-Feiern auswählen oder abwählen"
+    "Toggle all eligible 24/7 celebrations": "Alle verfügbaren 24/7-Feiern auswählen oder abwählen",
+    "Winter": "Winter",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Aus folgt dem Tag-Nacht-Zyklus des Spiels."
   },
   "it": {
     "Language": "Lingua",
@@ -7587,7 +7605,10 @@
     "Actions": "Azioni",
     "Add Future Village": "Aggiungi villaggio futuro",
     "Start": "Inizio",
-    "Toggle all eligible 24/7 celebrations": "Seleziona o deseleziona tutte le celebrazioni 24/7 disponibili"
+    "Toggle all eligible 24/7 celebrations": "Seleziona o deseleziona tutte le celebrazioni 24/7 disponibili",
+    "Winter": "Inverno",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Se disattivata, segue il ciclo giorno/notte del gioco."
   },
   "pl": {
     "Language": "Język",
@@ -8671,7 +8692,10 @@
     "Actions": "Działania",
     "Add Future Village": "Dodaj przyszłą osadę",
     "Start": "Początek",
-    "Toggle all eligible 24/7 celebrations": "Zaznacz lub odznacz wszystkie dostępne uroczystości 24/7"
+    "Toggle all eligible 24/7 celebrations": "Zaznacz lub odznacz wszystkie dostępne uroczystości 24/7",
+    "Winter": "Zima",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Po wyłączeniu używa cyklu dnia i nocy w grze."
   },
   "ro": {
     "Language": "Limbă",
@@ -9755,7 +9779,10 @@
     "Actions": "Acțiuni",
     "Add Future Village": "Adaugă un sat viitor",
     "Start": "Început",
-    "Toggle all eligible 24/7 celebrations": "Bifează sau debifează toate sărbătorile 24/7 disponibile"
+    "Toggle all eligible 24/7 celebrations": "Bifează sau debifează toate sărbătorile 24/7 disponibile",
+    "Winter": "Iarnă",
+    "Halloween": "Halloween",
+    "Off follows the game's day/night cycle.": "Când este dezactivat, urmează ciclul zi/noapte al jocului."
   }
 };
 })();

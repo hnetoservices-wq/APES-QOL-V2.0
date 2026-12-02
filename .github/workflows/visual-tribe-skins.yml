@@ -1,0 +1,36 @@
+name: Visual Tribe Skin regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'js/features/visualTribeSkins.js'
+      - 'js/modules/visualTribeSkins/**'
+      - 'manifest.json'
+      - 'tests/visualTribeSkins.cjs'
+      - 'tests/winterArtwork.cjs'
+      - 'tests/nightOverlay.cjs'
+      - 'tests/fixtures/winterArtwork.html'
+      - 'tests/fixtures/nightOverlay.html'
+      - 'tests/package*.json'
+      - '.github/workflows/visual-tribe-skins.yml'
+  push:
+    branches:
+      - 'feat/winter-tribe-skins'
+
+jobs:
+  visual-tribe-skins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install test dependencies
+        run: npm ci --prefix tests
+      - name: Check artwork and native night behavior
+        run: |
+          node tests/visualTribeSkins.cjs
+          node tests/winterArtwork.cjs
+          node tests/nightOverlay.cjs
